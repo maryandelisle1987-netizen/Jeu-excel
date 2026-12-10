@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atelier Excel Débutant — Pratique Interactive</title>
+<style>
+  :root {
+    --excel-green: #107c41;
+    --excel-green-dark: #0b5a2f;
+    --excel-green-light: #e8f5ee;
+    --border-color: #d1d5db;
+    --bg-gray: #f3f4f6;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --target-bg: #fef9c3;
+    --target-border: #eab308;
+    --success-bg: #dcfce7;
+    --success-border: #22c55e;
+    --error-bg: #fee2e2;
+    --error-border: #ef4444;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-gray);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  header {
+    background-color: var(--excel-green);
+    color: white;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .badge-level {
+    background: rgba(255,255,255,0.2);
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  main {
+    max-width: 960px;
+    width: 100%;
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+    flex: 1;
+  }
+
+  .card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    border: 1px solid #e5e7eb;
+  }
+
+  /* Welcome Screen */
+  .welcome-box {
+    text-align: center;
+    max-width: 520px;
+    margin: 2rem auto;
+  }
+
+  .welcome-box h2 {
+    color: var(--excel-green-dark);
+    margin-top: 0;
+  }
+
+  .welcome-box input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    margin: 1rem 0;
+  }
+
+  .welcome-box input:focus {
+    outline: none;
+    border-color: var(--excel-green);
+  }
+
+  .btn {
+    background-color: var(--excel-green);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .btn:hover {
+    background-color: var(--excel-green-dark);
+  }
+
+  .btn-secondary {
+    background-color: #e5e7eb;
+    color: var(--text-main);
+  }
+
+  .btn-secondary:hover {
+    background-color: #d1d5db;
+  }
+
+  .btn-hint {
+    background-color: #fef3c7;
+    color: #92400e;
+    border: 1px solid #f59e0b;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .btn-hint:hover {
+    background-color: #fde68a;
+  }
+
+  /* Progress bar */
+  .progress-bar-container {
+    display: flex;
+    gap: 0.4rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .progress-step {
+    flex: 1;
+    height: 8px;
+    background: #d1d5db;
+    border-radius: 4px;
+    transition: background 0.3s;
+  }
+
+  .progress-step.done {
+    background: var(--excel-green);
+  }
+
+  .progress-step.active {
+    background: #eab308;
+  }
+
+  /* Lesson header */
+  .lesson-tag {
+    display: inline-block;
+    background: var(--excel-green-light);
+    color: var(--excel-green-dark);
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .lesson-title {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.35rem;
+  }
+
+  .lesson-theory {
+    background: #f8fafc;
+    border-left: 4px solid var(--excel-green);
+    padding: 0.85rem 1rem;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .lesson-theory code {
+    background: #e2e8f0;
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    font-family: Consolas, monospace;
+    font-weight: bold;
+    color: #0f172a;
+  }
+
+  .task-box {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.25rem;
+    font-weight: 500;
+  }
+
+  /* Simulated Excel Interface */
+  .excel-window {
+    border: 1px solid #9ca3af;
+    border-radius: 6px;
+    overflow: hidden;
+    background: white;
+    margin-bottom: 1rem;
+  }
+
+  .formula-bar {
+    display: flex;
+    align-items: center;
+    background: #f9fafb;
+    border-bottom: 1px solid #d1d5db;
+    padding: 0.4rem 0.6rem;
+    gap: 0.5rem;
+  }
+
+  .cell-ref-box {
+    background: white;
+    border: 1px solid #d1d5db;
+    padding: 0.3rem 0.6rem;
+    min-width: 54px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    border-radius: 4px;
+    color: var(--text-main);
+  }
+
+  .fx-label {
+    color: var(--excel-green);
+    font-style: italic;
+    font-weight: 700;
+    font-family: Georgia, serif;
+    padding: 0 0.25rem;
+    user-select: none;
+  }
+
+  .formula-input {
+    flex: 1;
+    border: 1px solid #9ca3af;
+    border-radius: 4px;
+    padding: 0.4rem 0.6rem;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 1rem;
+  }
+
+  .formula-input:focus {
+    outline: 2px solid var(--excel-green);
+    border-color: var(--excel-green);
+  }
+
+  .grid-wrapper {
+    overflow-x: auto;
+  }
+
+  table.excel-grid {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  table.excel-grid th {
+    background: #f3f4f6;
+    color: #4b5563;
+    font-weight: 600;
+    font-size: 0.85rem;
+    border: 1px solid #d1d5db;
+    padding: 0.4rem;
+    text-align: center;
+    user-select: none;
+  }
+
+  table.excel-grid th.row-header {
+    width: 42px;
+  }
+
+  table.excel-grid td {
+    border: 1px solid #d1d5db;
+    padding: 0.5rem 0.65rem;
+    font-size: 0.95rem;
+    height: 38px;
+    white-space: nowrap;
+  }
+
+  table.excel-grid td.header-cell {
+    background: #eef2ff;
+    font-weight: 700;
+    color: #1e293b;
+  }
+
+  table.excel-grid td.num-cell {
+    text-align: right;
+  }
+
+  table.excel-grid td.target-cell {
+    background: var(--target-bg);
+    border: 2px solid var(--target-border);
+    font-weight: 700;
+    cursor: pointer;
+    position: relative;
+  }
+
+  table.excel-grid td.target-cell.solved {
+    background: var(--success-bg);
+    border: 2px solid var(--success-border);
+    color: #14532d;
+  }
+
+  /* Feedback & Controls */
+  .controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .feedback-banner {
+    margin-top: 1rem;
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    font-weight: 500;
+    display: none;
+  }
+
+  .feedback-banner.success {
+    display: block;
+    background: var(--success-bg);
+    border: 1px solid var(--success-border);
+    color: #14532d;
+  }
+
+  .feedback-banner.error {
+    display: block;
+    background: var(--error-bg);
+    border: 1px solid var(--error-border);
+    color: #7f1d1d;
+  }
+
+  .hint-box {
+    margin-top: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: #fffbeb;
+    border-left: 4px solid #f59e0b;
+    border-radius: 4px;
+    font-size: 0.92rem;
+    display: none;
+  }
+
+  /* Summary Screen */
+  .summary-box {
+    text-align: center;
+  }
+
+  .score-circle {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: var(--excel-green-light);
+    border: 4px solid var(--excel-green);
+    color: var(--excel-green-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 1rem auto;
+    font-weight: 800;
+    font-size: 1.5rem;
+  }
+
+  .report-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 1rem;
+    max-width: 480px;
+    margin: 1rem auto;
+    text-align: left;
+    font-family: Consolas, monospace;
+    font-size: 0.9rem;
+    white-space: pre-wrap;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  footer {
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>
+    <span>📊</span>
+    <span>Atelier Excel — Niveau Débutant</span>
+  </h1>
+  <div class="badge-level" id="headerStatus">Prêt à commencer</div>
+</header>
+
+<main>
+  <!-- ÉCRAN D'ACCUEIL -->
+  <section id="welcomeScreen" class="card welcome-box">
+    <h2>Bienvenue dans ton premier atelier Excel !</h2>
+    <p>Aucune expérience requise. Tu vas apprendre pas à pas à écrire tes toutes premières formules dans un vrai mini-tableur.</p>
+    <p><strong>Règle d'or d'Excel :</strong> toute formule commence toujours par le signe <code>=</code></p>
+    <input type="text" id="studentNameInput" placeholder="Entre ton prénom et ton nom..." autocomplete="off">
+    <br>
+    <button class="btn" onclick="startCourse()">Commencer les exercices</button>
+  </section>
+
+  <!-- ÉCRAN D'EXERCICE -->
+  <section id="exerciseScreen" class="hidden">
+    <div class="progress-bar-container" id="progressBar"></div>
+
+    <div class="card">
+      <div class="lesson-tag" id="lessonTag">Étape 1 sur 8</div>
+      <h2 class="lesson-title" id="lessonTitle">Titre de la leçon</h2>
+      <div class="lesson-theory" id="lessonTheory">Explication...</div>
+      <div class="task-box" id="lessonTask">Consigne...</div>
+
+      <div class="excel-window">
+        <div class="formula-bar">
+          <div class="cell-ref-box" id="targetCellLabel">C4</div>
+          <div class="fx-label">fx</div>
+          <input type="text" id="formulaInput" class="formula-input" placeholder="Écris ta formule ici (ex: =A2+B2) et appuie sur Entrée..." autocomplete="off" spellcheck="false">
+        </div>
+        <div class="grid-wrapper">
+          <table class="excel-grid" id="excelGrid"></table>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div>
+          <button class="btn" onclick="checkFormula()">Vérifier ma formule</button>
+          <button class="btn btn-hint" onclick="showHint()">💡 Besoin d'un indice ?</button>
+        </div>
+        <button class="btn btn-secondary hidden" id="nextBtn" onclick="nextExercise()">Exercice suivant ➔</button>
+      </div>
+
+      <div id="hintBox" class="hint-box"></div>
+      <div id="feedbackBanner" class="feedback-banner"></div>
+    </div>
+  </section>
+
+  <!-- ÉCRAN DE FIN -->
+  <section id="summaryScreen" class="card summary-box hidden">
+    <h2>🎉 Félicitations, <span id="finalStudentName"></span> !</h2>
+    <p>Tu as complété tous les exercices d'initiation aux formules Excel.</p>
+    <div class="score-circle">
+      <span id="finalScoreText">8/8</span>
+      <span style="font-size: 0.75rem; font-weight: 500;">Réussis</span>
+    </div>
+    <p>Tu peux copier ce bilan pour le remettre à ton enseignant(e) :</p>
+    <div class="report-card" id="reportText"></div>
+    <button class="btn" onclick="copyReport()">📋 Copier mon résultat</button>
+    <button class="btn btn-secondary" onclick="restartCourse()">Recommencer</button>
+    <p id="copyConfirmation" style="color: var(--excel-green); font-weight: 600; margin-top: 0.5rem;"></p>
+  </section>
+</main>
+
+<footer>
+  Atelier interactif d'initiation à Excel — Formules en français
+</footer>
+
+<script>
+const exercises = [
+  {
+    tag: "Leçon 1 : Comprendre les cellules",
+    title: "Afficher la valeur d'une autre cellule",
+    theory: "Dans Excel, chaque case s'appelle une <strong>cellule</strong> et possède une adresse (colonne + ligne, comme <code>A2</code> ou <code>B3</code>). Pour copier automatiquement le contenu d'une cellule ailleurs, on écrit <code>=</code> suivi de son adresse.",
+    task: "🎯 <strong>Mission :</strong> Clique dans la barre de formule et écris <code>=B2</code> pour afficher le prix du cahier dans la cellule jaune <strong>C2</strong>.",
+    cols: ["A", "B", "C"],
+    rows: [
+      { cells: ["Article", "Prix ($)", "À payer ($)"], isHeader: true },
+      { cells: ["Cahier", 5, ""], targetCol: 2, targetRef: "C2" }
+    ],
+    expectedValue: 5,
+    validPatterns: [/^=B2$/],
+    hint: "Tape exactement =B2 dans la barre de formule en haut du tableau, puis appuie sur la touche Entrée.",
+    explanation: "Bravo ! En écrivant =B2, Excel va chercher la valeur contenue dans la colonne B, ligne 2."
+  },
+  {
+    tag: "Leçon 2 : L'addition simple",
+    title: "Additionner deux cellules avec +",
+    theory: "Excel est une super calculatrice. Au lieu d'écrire les nombres directement, on utilise les adresses des cellules avec le signe <code>+</code> (par exemple <code>=A2+B2</code>). Ainsi, si un nombre change, le total se met à jour tout seul !",
+    task: "🎯 <strong>Mission :</strong> Calcule le total des fruits en additionnant les pommes (<strong>B2</strong>) et les bananes (<strong>B3</strong>) dans la cellule jaune <strong>B4</strong>.",
+    cols: ["A", "B"],
+    rows: [
+      { cells: ["Fruit", "Quantité"], isHeader: true },
+      { cells: ["Pommes", 12] },
+      { cells: ["Bananes", 8] },
+      { cells: ["Total", ""], targetCol: 1, targetRef: "B4" }
+    ],
+    expectedValue: 20,
+    validPatterns: [/^=B2\+B3$/, /^=B3\+B2$/, /^=SOMME\(B2:B3\)$/],
+    hint: "Additionne la cellule B2 et la cellule B3 en écrivant : =B2+B3",
+    explanation: "Parfait ! =B2+B3 additionne 12 et 8 pour donner 20."
+  },
+  {
+    tag: "Leçon 3 : La soustraction",
+    title: "Soustraire avec le signe -",
+    theory: "Pour faire une soustraction dans Excel, on utilise simplement le tiret <code>-</code> entre deux cellules, par exemple <code>=B2-C2</code>.",
+    task: "🎯 <strong>Mission :</strong> Calcule le montant restant après la dépense dans la cellule <strong>D2</strong> (Budget initial en <strong>B2</strong> moins Dépense en <strong>C2</strong>).",
+    cols: ["A", "B", "C", "D"],
+    rows: [
+      { cells: ["Mois", "Budget ($)", "Dépense ($)", "Reste ($)"], isHeader: true },
+      { cells: ["Janvier", 100, 35, ""], targetCol: 3, targetRef: "D2" }
+    ],
+    expectedValue: 65,
+    validPatterns: [/^=B2-C2$/],
+    hint: "Écris le signe égal, suivi de B2, du signe moins (-), puis C2 : =B2-C2",
+    explanation: "Excellent ! 100 - 35 donne bien 65 $ restants."
+  },
+  {
+    tag: "Leçon 4 : La multiplication",
+    title: "Multiplier avec l'étoile *",
+    theory: "Attention ! Sur ordinateur, on n'utilise pas la lettre X pour multiplier, mais l'astérisque <code>*</code> (exemple : <code>=B2*C2</code>).",
+    task: "🎯 <strong>Mission :</strong> Calcule le coût total de 4 billets à 15 $ chacun dans la cellule <strong>D2</strong>.",
+    cols: ["A", "B", "C", "D"],
+    rows: [
+      { cells: ["Article", "Quantité", "Prix unitaire ($)", "Total ($)"], isHeader: true },
+      { cells: ["Billet cinéma", 4, 15, ""], targetCol: 3, targetRef: "D2" }
+    ],
+    expectedValue: 60,
+    validPatterns: [/^=B2\*C2$/, /^=C2\*B2$/],
+    hint: "Utilise l'étoile * entre B2 et C2 : =B2*C2",
+    explanation: "Super ! L'astérisque * sert toujours à multiplier dans Excel."
+  },
+  {
+    tag: "Leçon 5 : La division",
+    title: "Diviser avec la barre oblique /",
+    theory: "Pour diviser dans Excel, on utilise la barre oblique <code>/</code> (exemple : <code>=B2/C2</code>).",
+    task: "🎯 <strong>Mission :</strong> Une facture de 90 $ (<strong>B2</strong>) est partagée entre 3 amis (<strong>C2</strong>). Calcule la part de chacun dans la cellule <strong>D2</strong>.",
+    cols: ["A", "B", "C", "D"],
+    rows: [
+      { cells: ["Sortie", "Facture totale ($)", "Nombre d'amis", "Part par personne ($)"], isHeader: true },
+      { cells: ["Restaurant", 90, 3, ""], targetCol: 3, targetRef: "D2" }
+    ],
+    expectedValue: 30,
+    validPatterns: [/^=B2\/C2$/],
+    hint: "Divise B2 par C2 avec la barre oblique : =B2/C2",
+    explanation: "Bien joué ! 90 divisé par 3 égale 30 $ par personne."
+  },
+  {
+    tag: "Leçon 6 : La fonction SOMME",
+    title: "Additionner toute une colonne d'un coup",
+    theory: "Quand on a beaucoup de nombres à additionner, on utilise la fonction <code>=SOMME(début:fin)</code>. Les deux-points <code>:</code> signifient « jusqu'à ». Par exemple, <code>=SOMME(B2:B5)</code> additionne toutes les cellules de B2 jusqu'à B5.",
+    task: "🎯 <strong>Mission :</strong> Utilise la fonction <code>SOMME</code> dans la cellule <strong>B6</strong> pour additionner toutes les ventes de B2 à B5.",
+    cols: ["A", "B"],
+    rows: [
+      { cells: ["Jour", "Ventes ($)"], isHeader: true },
+      { cells: ["Lundi", 25] },
+      { cells: ["Mardi", 40] },
+      { cells: ["Mercredi", 15] },
+      { cells: ["Jeudi", 20] },
+      { cells: ["Total semaine", ""], targetCol: 1, targetRef: "B6" }
+    ],
+    expectedValue: 100,
+    validPatterns: [/^=SOMME\(B2:B5\)$/],
+    hint: "Écris le mot SOMME en majuscules ou minuscules avec des parenthèses : =SOMME(B2:B5)",
+    explanation: "Génial ! La fonction SOMME est la fonction la plus utilisée dans Excel."
+  },
+  {
+    tag: "Leçon 7 : La fonction MOYENNE",
+    title: "Calculer une moyenne automatiquement",
+    theory: "De la même façon que SOMME, la fonction <code>=MOYENNE(début:fin)</code> calcule la moyenne d'une série de nombres sans avoir à faire le calcul à la main.",
+    task: "🎯 <strong>Mission :</strong> Calcule la moyenne des 3 notes (de <strong>B2</strong> à <strong>B4</strong>) dans la cellule jaune <strong>B5</strong>.",
+    cols: ["A", "B"],
+    rows: [
+      { cells: ["Évaluation", "Note (%)"], isHeader: true },
+      { cells: ["Examen 1", 80] },
+      { cells: ["Examen 2", 90] },
+      { cells: ["Examen 3", 70] },
+      { cells: ["Moyenne générale", ""], targetCol: 1, targetRef: "B5" }
+    ],
+    expectedValue: 80,
+    validPatterns: [/^=MOYENNE\(B2:B4\)$/],
+    hint: "Utilise la fonction MOYENNE entre B2 et B4 : =MOYENNE(B2:B4)",
+    explanation: "Bravo ! La moyenne de 80, 90 et 70 est bien 80 %."
+  },
+  {
+    tag: "Leçon 8 : MAX et MIN",
+    title: "Trouver le plus grand nombre avec MAX",
+    theory: "Excel peut repérer automatiquement la plus grande valeur d'une liste avec <code>=MAX(début:fin)</code>, ou la plus petite avec <code>=MIN(début:fin)</code>.",
+    task: "🎯 <strong>Mission :</strong> Trouve le meilleur score (le plus élevé) parmi les joueurs de <strong>B2</strong> à <strong>B5</strong> dans la cellule <strong>B6</strong>.",
+    cols: ["A", "B"],
+    rows: [
+      { cells: ["Joueur", "Points"], isHeader: true },
+      { cells: ["Alex", 145] },
+      { cells: ["Samia", 210] },
+      { cells: ["Léo", 180] },
+      { cells: ["Chloé", 195] },
+      { cells: ["Record à battre", ""], targetCol: 1, targetRef: "B6" }
+    ],
+    expectedValue: 210,
+    validPatterns: [/^=MAX\(B2:B5\)$/],
+    hint: "Écris =MAX(B2:B5) pour trouver automatiquement la valeur la plus haute.",
+    explanation: "Félicitations ! Tu maîtrises maintenant les bases essentielles des formules Excel !"
+  }
+];
+
+let currentIdx = 0;
+let studentName = "";
+let solvedSet = new Set();
+let hintsUsed = 0;
+let startTime = null;
+
+function startCourse() {
+  const input = document.getElementById("studentNameInput").value.trim();
+  studentName = input || "Élève";
+  startTime = new Date();
+  document.getElementById("welcomeScreen").classList.add("hidden");
+  document.getElementById("exerciseScreen").classList.remove("hidden");
+  renderProgress();
+  loadExercise(0);
+}
+
+function renderProgress() {
+  const bar = document.getElementById("progressBar");
+  bar.innerHTML = "";
+  exercises.forEach((_, idx) => {
+    const step = document.createElement("div");
+    step.className = "progress-step";
+    if (solvedSet.has(idx)) step.classList.add("done");
+    else if (idx === currentIdx) step.classList.add("active");
+    bar.appendChild(step);
+  });
+  document.getElementById("headerStatus").textContent = `${studentName} • ${solvedSet.size}/${exercises.length} réussis`;
+}
+
+function loadExercise(idx) {
+  currentIdx = idx;
+  const ex = exercises[idx];
+  renderProgress();
+
+  document.getElementById("lessonTag").textContent = ex.tag;
+  document.getElementById("lessonTitle").textContent = ex.title;
+  document.getElementById("lessonTheory").innerHTML = ex.theory;
+  document.getElementById("lessonTask").innerHTML = ex.task;
+
+  const formulaInput = document.getElementById("formulaInput");
+  formulaInput.value = "";
+  formulaInput.disabled = false;
+
+  document.getElementById("hintBox").style.display = "none";
+  document.getElementById("feedbackBanner").className = "feedback-banner";
+  document.getElementById("feedbackBanner").textContent = "";
+  document.getElementById("nextBtn").classList.add("hidden");
+
+  // Build Excel grid
+  const table = document.getElementById("excelGrid");
+  table.innerHTML = "";
+
+  // Column headers
+  const thead = document.createElement("thead");
+  const headRow = document.createElement("tr");
+  const cornerTh = document.createElement("th");
+  cornerTh.className = "row-header";
+  headRow.appendChild(cornerTh);
+
+  ex.cols.forEach(colLetter => {
+    const th = document.createElement("th");
+    th.textContent = colLetter;
+    headRow.appendChild(th);
+  });
+  thead.appendChild(headRow);
+  table.appendChild(thead);
+
+  // Body rows
+  const tbody = document.createElement("tbody");
+  ex.rows.forEach((rowObj, rIdx) => {
+    const tr = document.createElement("tr");
+    const rowHeader = document.createElement("th");
+    rowHeader.className = "row-header";
+    rowHeader.textContent = rIdx + 1;
+    tr.appendChild(rowHeader);
+
+    rowObj.cells.forEach((val, cIdx) => {
+      const td = document.createElement("td");
+      if (rowObj.isHeader) {
+        td.className = "header-cell";
+        td.textContent = val;
+      } else if (rowObj.targetCol === cIdx) {
+        td.className = "target-cell num-cell";
+        td.id = "targetCellDisplay";
+        td.textContent = "?";
+        td.title = "Clique ici pour écrire ta formule";
+        td.onclick = () => formulaInput.focus();
+        document.getElementById("targetCellLabel").textContent = rowObj.targetRef;
+      } else {
+        if (typeof val === "number") td.className = "num-cell";
+        td.textContent = val;
+      }
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+
+  setTimeout(() => formulaInput.focus(), 50);
+}
+
+function normalizeFormula(raw) {
+  return raw.replace(/\s+/g, "").toUpperCase();
+}
+
+function checkFormula() {
+  const ex = exercises[currentIdx];
+  const rawInput = document.getElementById("formulaInput").value;
+  const cleaned = normalizeFormula(rawInput);
+  const banner = document.getElementById("feedbackBanner");
+
+  if (!cleaned) {
+    banner.className = "feedback-banner error";
+    banner.textContent = "⚠️ La barre de formule est vide. Écris une formule commençant par = avant de vérifier.";
+    return;
+  }
+
+  if (!cleaned.startsWith("=")) {
+    banner.className = "feedback-banner error";
+    banner.textContent = "⚠️ Oups ! Dans Excel, toute formule doit obligatoirement commencer par le signe = (égal).";
+    return;
+  }
+
+  if (cleaned === `=${ex.expectedValue}`) {
+    banner.className = "feedback-banner error";
+    banner.textContent = "⚠️ Tu as écrit directement la réponse ! Utilise plutôt les noms des cellules (ex: B2) pour que le calcul soit automatique.";
+    return;
+  }
+
+  const isMatch = ex.validPatterns.some(regex => regex.test(cleaned));
+
+  if (isMatch) {
+    solvedSet.add(currentIdx);
+    renderProgress();
+
+    const targetCell = document.getElementById("targetCellDisplay");
+    targetCell.textContent = ex.expectedValue;
+    targetCell.classList.add("solved");
+
+    banner.className = "feedback-banner success";
+    banner.textContent = "✅ " + ex.explanation;
+
+    document.getElementById("formulaInput").disabled = true;
+    const nextBtn = document.getElementById("nextBtn");
+    nextBtn.textContent = currentIdx === exercises.length - 1 ? "Voir mon certificat final 🏆" : "Exercice suivant ➔";
+    nextBtn.classList.remove("hidden");
+  } else {
+    banner.className = "feedback-banner error";
+    banner.textContent = "❌ Ce n'est pas tout à fait la bonne formule. Vérifie les lettres des colonnes, les numéros de lignes ou clique sur « Besoin d'un indice ? ».";
+  }
+}
+
+function showHint() {
+  const ex = exercises[currentIdx];
+  const hintBox = document.getElementById("hintBox");
+  if (hintBox.style.display !== "block") {
+    hintsUsed++;
+    hintBox.textContent = "💡 Indice : " + ex.hint;
+    hintBox.style.display = "block";
+  }
+}
+
+function nextExercise() {
+  if (currentIdx < exercises.length - 1) {
+    loadExercise(currentIdx + 1);
+  } else {
+    showSummary();
+  }
+}
+
+function showSummary() {
+  document.getElementById("exerciseScreen").classList.add("hidden");
+  document.getElementById("summaryScreen").classList.remove("hidden");
+  document.getElementById("finalStudentName").textContent = studentName;
+  document.getElementById("finalScoreText").textContent = `${solvedSet.size}/${exercises.length}`;
+
+  const now = new Date();
+  const dateStr = now.toLocaleDateString("fr-CA") + " à " + now.toLocaleTimeString("fr-CA", { hour: "2-digit", minute: "2-digit" });
+
+  const report = [
+    "=== BILAN ATELIER EXCEL DÉBUTANT ===",
+    `Élève : ${studentName}`,
+    `Date : ${dateStr}`,
+    `Score : ${solvedSet.size} / ${exercises.length} exercices réussis`,
+    `Indices utilisés : ${hintsUsed}`,
+    "Notions validées : Références, +, -, *, /, SOMME, MOYENNE, MAX",
+    "===================================="
+  ].join("
+");
+
+  document.getElementById("reportText").textContent = report;
+}
+
+function copyReport() {
+  const text = document.getElementById("reportText").textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    document.getElementById("copyConfirmation").textContent = "✅ Résultat copié dans le presse-papiers !";
+  });
+}
+
+function restartCourse() {
+  solvedSet.clear();
+  hintsUsed = 0;
+  document.getElementById("summaryScreen").classList.add("hidden");
+  document.getElementById("welcomeScreen").classList.remove("hidden");
+  document.getElementById("copyConfirmation").textContent = "";
+}
+
+document.getElementById("formulaInput").addEventListener("keydown", function(e) {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    if (!document.getElementById("nextBtn").classList.contains("hidden")) {
+      nextExercise();
+    } else {
+      checkFormula();
+    }
+  }
+});
+
+document.getElementById("studentNameInput").addEventListener("keydown", function(e) {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    startCourse();
+  }
+});
+</script>
+
+</body>
+</html>
