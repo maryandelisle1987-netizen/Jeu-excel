@@ -1,0 +1,15 @@
+mkdir excel-jeu
+cd excel-jeu
+
+git init
+
+# créer le fichier index.html et y coller le code du jeu
+
+git add .
+git commit -m "Premier jeu Excel"
+
+git branch -M main
+
+git remote add origin https://github.com/maryan123/excel-jeu.git
+
+git push -u origin main
